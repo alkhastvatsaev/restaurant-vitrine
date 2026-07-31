@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import FeaturedDishes from '../components/FeaturedDishes.astro';
+import Testimonials from '../components/Testimonials.astro';
+import HoursMap from '../components/HoursMap.astro';
+import CTA from '../components/CTA.astro';
+import site from '../config/site';
+---
+
+<BaseLayout title={site.seo.home.title} description={site.seo.home.description} path="/">
+  <Hero />
+  <About />
+  <FeaturedDishes />
+  <Testimonials />
+  <HoursMap />
+  <CTA />
+</BaseLayout>

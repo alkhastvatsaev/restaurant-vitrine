@@ -1,0 +1,121 @@
+---
+import site from '../config/site';
+import { IMAGES } from '../utils/images';
+
+const nav = [
+  { href: '/', label: 'Accueil' },
+  { href: '/carte', label: 'La carte' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-[var(--color-primary)]/8 bg-[var(--color-background)]/90 backdrop-blur-md"
+>
+  <div class="container-site flex h-16 items-center justify-between sm:h-20">
+    <a href="/" class="group flex items-center gap-3" aria-label={`${site.businessName} — accueil`}>
+      <img
+        src={IMAGES.logo}
+        alt={`Logo ${site.businessName}`}
+        width="40"
+        height="40"
+        class="h-9 w-9 object-contain sm:h-10 sm:w-10"
+      />
+      <span
+        class="font-[family-name:var(--font-display-family)] text-xl font-semibold tracking-tight text-[var(--color-primary)] transition-opacity group-hover:opacity-80 sm:text-2xl"
+      >
+        {site.businessName}
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Navigation principale">
+      {
+        nav.map((item) => {
+          const active = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                'text-sm font-medium tracking-wide transition-colors',
+                active
+                  ? 'text-[var(--color-primary)]'
+                  : 'text-[var(--color-text)]/65 hover:text-[var(--color-primary)]',
+              ]}
+              aria-current={active ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <button
+      type="button"
+      id="menu-toggle"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--color-primary)]/15 text-[var(--color-primary)] md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Ouvrir le menu"
+    >
+      <svg id="icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+      </svg>
+      <svg id="icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-[var(--color-primary)]/8 md:hidden" hidden>
+    <nav class="container-site flex flex-col gap-1 py-4" aria-label="Navigation mobile">
+      {
+        nav.map((item) => {
+          const active = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                'rounded-sm px-3 py-3 text-base font-medium',
+                active
+                  ? 'bg-[var(--color-primary)]/5 text-[var(--color-primary)]'
+                  : 'text-[var(--color-text)]/80',
+              ]}
+              aria-current={active ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  toggle?.addEventListener('click', () => {
+    const open = menu?.hasAttribute('hidden') === false;
+    if (open) {
+      menu?.setAttribute('hidden', '');
+      menu?.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Ouvrir le menu');
+      iconOpen?.classList.remove('hidden');
+      iconClose?.classList.add('hidden');
+    } else {
+      menu?.removeAttribute('hidden');
+      menu?.classList.remove('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Fermer le menu');
+      iconOpen?.classList.add('hidden');
+      iconClose?.classList.remove('hidden');
+    }
+  });
+</script>

@@ -1,0 +1,30 @@
+---
+import site from '../config/site';
+import DishCard from './DishCard.astro';
+
+const featured = site.menu.flatMap((cat) => cat.dishes).filter((d) => d.featured).slice(0, 6);
+---
+
+<section class="section-pad bg-white/60" id="carte-phares" aria-labelledby="featured-heading">
+  <div class="container-site">
+    <div class="reveal mb-12 max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--color-accent)]">
+        La carte
+      </p>
+      <h2 id="featured-heading" class="mt-3 text-4xl leading-tight sm:text-5xl">
+        Plats phares
+      </h2>
+      <p class="mt-4 text-base text-[var(--color-text)]/70 sm:text-lg">
+        Une sélection de nos assiettes préférées — à partager ou à savourer seul.
+      </p>
+    </div>
+
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {featured.map((dish, i) => <DishCard dish={dish} eager={i < 2} />)}
+    </div>
+
+    <div class="reveal mt-12 text-center">
+      <a href="/carte" class="btn-ghost">Voir la carte complète</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+import site from '../config/site';
+import { dayLabel } from '../utils/links';
+
+const fullAddress = `${site.address.street}, ${site.address.postalCode} ${site.address.city}`;
+---
+
+<section class="section-pad bg-white/60" id="horaires" aria-labelledby="hours-heading">
+  <div class="container-site">
+    <div class="grid gap-10 lg:grid-cols-2 lg:gap-14">
+      <div class="reveal">
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--color-accent)]">
+          Nous trouver
+        </p>
+        <h2 id="hours-heading" class="mt-3 text-4xl leading-tight sm:text-5xl">
+          Horaires & adresse
+        </h2>
+        <p class="mt-4 text-base text-[var(--color-text)]/70">
+          {fullAddress}
+        </p>
+
+        <ul class="mt-8 space-y-3">
+          {
+            site.hours.map((entry) => (
+              <li class="flex items-baseline justify-between gap-4 border-b border-[var(--color-primary)]/8 pb-3 text-sm sm:text-base">
+                <span class="font-medium text-[var(--color-primary)]">{dayLabel(entry.day)}</span>
+                <span class:list={['text-right text-[var(--color-text)]/70', entry.closed && 'italic opacity-60']}>
+                  {entry.hours}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <a
+          href={site.mapsDirectionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary mt-8"
+        >
+          Obtenir l’itinéraire
+        </a>
+      </div>
+
+      <div class="reveal overflow-hidden bg-[var(--color-primary)]/5">
+        <iframe
+          title={`Carte — ${site.businessName}, ${fullAddress}`}
+          src={site.mapsEmbedUrl}
+          class="aspect-[4/3] w-full border-0 lg:aspect-auto lg:h-full lg:min-h-[420px]"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>

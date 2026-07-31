@@ -1,0 +1,45 @@
+---
+import site from '../config/site';
+import { IMAGES } from '../utils/images';
+import { telHref } from '../utils/links';
+---
+
+<section class="relative min-h-[100svh] w-full overflow-hidden" aria-label="Accueil">
+  <img
+    src={IMAGES.hero}
+    alt={`${site.businessName}, restaurant ${site.cuisineType} à ${site.city}`}
+    width="1920"
+    height="1280"
+    fetchpriority="high"
+    decoding="async"
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-primary)]/90 via-[var(--color-primary)]/45 to-[var(--color-primary)]/25"></div>
+
+  <div class="relative z-10 flex min-h-[100svh] flex-col justify-end pb-28 pt-32 md:justify-center md:pb-24 md:pt-24">
+    <div class="container-site max-w-3xl">
+      <p class="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--color-accent)]">
+        {site.city}
+      </p>
+      <h1 class="font-[family-name:var(--font-display-family)] text-5xl font-semibold leading-[0.95] tracking-tight text-white sm:text-7xl md:text-8xl">
+        {site.businessName}
+      </h1>
+      <p class="mt-5 max-w-md text-lg text-white/85 sm:text-xl">
+        {site.tagline}
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href={telHref(site.phone)} class="btn-accent">
+          Appeler
+        </a>
+        <a
+          href={site.mapsDirectionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline"
+        >
+          Itinéraire
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
