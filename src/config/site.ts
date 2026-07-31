@@ -326,7 +326,7 @@ const site: SiteConfig = {
   ],
 
   seo: {
-    siteUrl: 'https://chezrosa-lyon.fr',
+    siteUrl: 'https://restaurant-vitrine-ten.vercel.app',
     home: {
       title: 'Chez Rosa — Restaurant méditerranéen à Lyon',
       description:
