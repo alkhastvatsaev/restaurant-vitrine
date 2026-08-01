@@ -5,7 +5,7 @@ export const GET: APIRoute = () => {
   const body = `User-agent: *
 Allow: /
 
-Sitemap: ${site.seo.siteUrl}/sitemap-index.xml
+Sitemap: ${site.seo.siteUrl}/sitemap.xml
 `;
 
   return new Response(body, {

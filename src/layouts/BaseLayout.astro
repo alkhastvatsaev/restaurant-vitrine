@@ -19,6 +19,38 @@ const canonical = path === '/' ? base : `${base}${path}`;
 const ogImage = `${base}${IMAGES.og}`;
 const jsonLd = restaurantJsonLd();
 const fontsCss = `https://fonts.googleapis.com/css2?family=${site.design.fonts.displayGoogle}&family=${site.design.fonts.bodyGoogle}&display=swap`;
+
+/** Précharge au plus 2 WOFF2 (1 display + 1 body) pour ne pas saturer la bande LCP. */
+let fontWoff2: string[] = [];
+try {
+  const res = await fetch(fontsCss, {
+    headers: {
+      'User-Agent':
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    },
+  });
+  if (res.ok) {
+    const css = await res.text();
+    const all = [
+      ...new Set(
+        [...css.matchAll(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+\.woff2)\)/g)].map(
+          (m) => m[1],
+        ),
+      ),
+    ];
+    const displayHint = site.design.fonts.displayGoogle.split(':')[0]
+      .toLowerCase()
+      .replace(/\+/g, '');
+    const bodyHint = site.design.fonts.bodyGoogle.split(':')[0]
+      .toLowerCase()
+      .replace(/\+/g, '');
+    const pick = (hint: string) => all.find((u) => u.toLowerCase().includes(hint));
+    fontWoff2 = [pick(displayHint), pick(bodyHint)].filter(Boolean) as string[];
+    if (fontWoff2.length === 0) fontWoff2 = all.slice(0, 2);
+  }
+} catch {
+  fontWoff2 = [];
+}
 ---
 
 <!doctype html>
@@ -48,10 +80,25 @@ const fontsCss = `https://fonts.googleapis.com/css2?family=${site.design.fonts.d
     <link rel="icon" type="image/png" href={IMAGES.logo} />
     <link rel="apple-touch-icon" href={IMAGES.logo} />
 
+    <link rel="preload" as="image" href={IMAGES.hero} fetchpriority="high" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href={fontsCss} />
-    <link rel="stylesheet" href={fontsCss} />
+    {
+      fontWoff2.map((href) => (
+        <link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous" />
+      ))
+    }
+    {/* CSS fonts non-bloquant : media print → all (évite ~2s de render-blocking Google) */}
+    <link
+      rel="stylesheet"
+      href={fontsCss}
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href={fontsCss} />
+    </noscript>
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
@@ -60,6 +107,8 @@ const fontsCss = `https://fonts.googleapis.com/css2?family=${site.design.fonts.d
       :root {
         --color-primary: ${site.design.colors.primary};
         --color-accent: ${site.design.colors.accent};
+        --color-accent-on-dark: color-mix(in srgb, ${site.design.colors.accent} 35%, white);
+        --color-accent-on-light: color-mix(in srgb, ${site.design.colors.accent} 45%, black);
         --color-background: ${site.design.colors.background};
         --color-text: ${site.design.colors.text};
         --font-display-family: ${site.design.fonts.display};

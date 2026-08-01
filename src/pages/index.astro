@@ -7,9 +7,10 @@ import Testimonials from '../components/Testimonials.astro';
 import HoursMap from '../components/HoursMap.astro';
 import CTA from '../components/CTA.astro';
 import site from '../config/site';
+import { seoTitle } from '../utils/links';
 ---
 
-<BaseLayout title={site.seo.home.title} description={site.seo.home.description} path="/">
+<BaseLayout title={seoTitle('home')} description={site.seo.home.description} path="/">
   <Hero />
   <About />
   <FeaturedDishes />

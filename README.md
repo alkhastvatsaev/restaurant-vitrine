@@ -23,7 +23,7 @@ Démo placeholder : **Chez Rosa** — cuisine méditerranéenne à Lyon.
 - Design (couleurs CSS + 2 Google Fonts)
 - Menu (catégories, plats, prix, slots image 1–6, `featured`)
 - Témoignages & réseaux sociaux
-- SEO (titles, meta, `siteUrl`)
+- SEO (meta descriptions, `siteUrl`) — les `<title>` sont générés auto au format « Nom — type à Ville »
 
 ### 2. Remplacer les images
 
@@ -54,7 +54,7 @@ npm run dev
 npm run build
 ```
 
-Le dossier `dist/` contient le site statique. Vérifiez `sitemap-index.xml` et `robots.txt`.
+Le dossier `dist/` contient le site statique. Vérifiez `sitemap.xml` et `robots.txt`.
 
 ### 6. Déployer
 

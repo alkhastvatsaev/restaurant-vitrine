@@ -3,12 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import DishCard from '../components/DishCard.astro';
 import CTA from '../components/CTA.astro';
 import site from '../config/site';
+import { seoTitle } from '../utils/links';
 ---
 
-<BaseLayout title={site.seo.carte.title} description={site.seo.carte.description} path="/carte">
+<BaseLayout title={seoTitle('carte')} description={site.seo.carte.description} path="/carte">
   <section class="section-pad !pb-8" aria-labelledby="menu-heading">
     <div class="container-site max-w-3xl">
-      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--color-accent)]">
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--color-primary)]">
         Menu
       </p>
       <h1 id="menu-heading" class="mt-3 text-5xl leading-tight sm:text-6xl md:text-7xl">

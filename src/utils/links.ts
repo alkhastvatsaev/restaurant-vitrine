@@ -84,3 +84,13 @@ export function waHref(whatsapp: string) {
 export function dayLabel(day: HoursEntry['day']) {
   return day.charAt(0).toUpperCase() + day.slice(1);
 }
+
+/** Title SEO local imposé : « [Nom] — [type] à [Ville] » (+ suffixe page). */
+export function seoTitle(page: 'home' | 'carte' | 'contact' = 'home') {
+  const type =
+    site.cuisineType.charAt(0).toUpperCase() + site.cuisineType.slice(1);
+  const base = `${site.businessName} — ${type} à ${site.city}`;
+  if (page === 'carte') return `${base} | Carte`;
+  if (page === 'contact') return `${base} | Contact`;
+  return base;
+}

@@ -59,7 +59,7 @@ export type SocialLink = {
 };
 
 export type PageSeo = {
-  title: string;
+  /** Les titles sont générés auto via seoTitle() — ne pas les saisir ici. */
   description: string;
 };
 
@@ -328,17 +328,14 @@ const site: SiteConfig = {
   seo: {
     siteUrl: 'https://restaurant-vitrine-ten.vercel.app',
     home: {
-      title: 'Chez Rosa — Restaurant méditerranéen à Lyon',
       description:
         'Chez Rosa, restaurant méditerranéen à Lyon Presqu’île. Cuisine de saison, mezzés, poissons et plats mijotés. Réservez ou passez nous voir rue Mercière.',
     },
     carte: {
-      title: 'Carte — Chez Rosa, restaurant méditerranéen à Lyon',
       description:
         'Découvrez la carte de Chez Rosa à Lyon : mezzés, plats méditerranéens et desserts maison. Prix et spécialités du jour.',
     },
     contact: {
-      title: 'Contact — Chez Rosa, restaurant méditerranéen à Lyon',
       description:
         'Contactez Chez Rosa à Lyon : téléphone, WhatsApp, adresse rue Mercière et horaires d’ouverture. Plan et itinéraire.',
     },

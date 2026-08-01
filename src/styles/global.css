@@ -63,7 +63,14 @@
   }
 
   .btn-accent {
-    @apply bg-[var(--color-accent)] text-[var(--color-primary)] hover:brightness-105;
+    /* Fond primary + barre accent : contraste garanti quel que soit l’accent config */
+    background-color: var(--color-primary);
+    color: #fff;
+    box-shadow: inset 0 -3px 0 0 var(--color-accent);
+  }
+
+  .btn-accent:hover {
+    filter: brightness(1.08);
   }
 
   .btn-outline {
@@ -78,7 +85,7 @@
   .price-slate {
     font-family: var(--font-display-family);
     font-feature-settings: "ss01" on;
-    @apply relative inline-flex items-baseline gap-0.5 text-[var(--color-accent)];
+    @apply relative inline-flex items-baseline gap-0.5 text-[var(--color-accent-on-light)];
   }
 
   .price-slate .amount {
